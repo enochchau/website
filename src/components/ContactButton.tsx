@@ -36,7 +36,9 @@ export default function ContactButton() {
       <Show
         when={show()}
         fallback={
-          <button onClick={() => setShow((show) => !show)}>Show Contact</button>
+          <button onClick={() => setShow((isShowing) => !isShowing)}>
+            Show Contact
+          </button>
         }
       >
         <p>

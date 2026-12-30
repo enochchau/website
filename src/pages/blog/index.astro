@@ -23,7 +23,7 @@ for (const entry of blogEntries) {
   let dayObj = dayjs(entry.data.date);
 
   let date = dayObj.format(noDay ? "MMMM" : "MMMM DD");
-  let year = dayObj.get("year");
+  let postYear = dayObj.get("year");
 
   const { remarkPluginFrontmatter } = await render(entry);
 
@@ -36,10 +36,10 @@ for (const entry of blogEntries) {
     readingTime: Math.round(remarkPluginFrontmatter.readingTime),
   };
 
-  if (byYear[year]) {
-    byYear[year].push(metadata);
+  if (byYear[postYear]) {
+    byYear[postYear].push(metadata);
   } else {
-    byYear[year] = [metadata];
+    byYear[postYear] = [metadata];
   }
 }
 

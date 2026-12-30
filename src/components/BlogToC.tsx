@@ -69,14 +69,14 @@ export default function BlogToC(props: BlogToCProps) {
   });
 
   const addFilter = (filter: string) => {
-    setFilters((filters) => {
-      return Array.from(new Set([...filters, filter]));
+    setFilters((currentFilters) => {
+      return Array.from(new Set([...currentFilters, filter]));
     });
   };
 
   const removeFilter = (filter: string) => {
-    setFilters((filters) => {
-      const filtersSet = new Set(filters);
+    setFilters((currentFilters) => {
+      const filtersSet = new Set(currentFilters);
       filtersSet.delete(filter);
       return Array.from(filtersSet);
     });
@@ -86,7 +86,7 @@ export default function BlogToC(props: BlogToCProps) {
     const hasFilters = filters().length > 0;
     if (!hasFilters && !activeYear()) return props.byYear;
 
-    const filteredByYear = Object.entries(props.byYear).reduce<ByYear>(
+    const postsByYear = Object.entries(props.byYear).reduce<ByYear>(
       (filtered, [year, posts]) => {
         if (activeYear() && activeYear() !== year) {
           return filtered;
@@ -108,7 +108,7 @@ export default function BlogToC(props: BlogToCProps) {
       },
       {},
     );
-    return filteredByYear;
+    return postsByYear;
   });
 
   return (
@@ -251,9 +251,9 @@ interface YearHeaderProps {
 }
 function YearHeader(props: YearHeaderProps) {
   const href = createMemo(() => {
-    let href = !props.matches ? `/blog/${props.year}` : "/blog";
-    href += buildFilterQueryParams(props.filters);
-    return href;
+    let blogPath = !props.matches ? `/blog/${props.year}` : "/blog";
+    blogPath += buildFilterQueryParams(props.filters);
+    return blogPath;
   });
 
   return (
