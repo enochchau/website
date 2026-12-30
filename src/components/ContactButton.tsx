@@ -1,4 +1,4 @@
-/* @jsxImportSource solid-js */
+/* @jsxImportSource @solidjs/web */
 import "solid-js";
 
 import { createMemo, createSignal, Show } from "solid-js";
@@ -36,7 +36,7 @@ export default function ContactButton() {
       <Show
         when={show()}
         fallback={
-          <button onclick={() => setShow((show) => !show)}>Show Contact</button>
+          <button onClick={() => setShow((show) => !show)}>Show Contact</button>
         }
       >
         <p>

@@ -1,3 +1,4 @@
+/** @jsxImportSource react */
 import { useEffect, useMemo, useState } from "react";
 import { List, type RowComponentProps } from "react-window";
 

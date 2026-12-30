@@ -1,7 +1,7 @@
-/* @jsxImportSource solid-js */
+/* @jsxImportSource @solidjs/web */
 import "solid-js";
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 import styles from "./Anchor.module.css";
 

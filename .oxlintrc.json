@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "plugins": ["oxc", "typescript"],
+  "rules": {
+    "typescript/consistent-type-imports": "error",
+    "typescript/triple-slash-reference": "off"
+  }
+}

@@ -1,13 +1,13 @@
-/* @jsxImportSource solid-js */
+/* @jsxImportSource @solidjs/web */
 import "solid-js";
 
-import type { JSX } from "solid-js";
+import type { JSX } from "@solidjs/web";
 import {
   createEffect,
   createMemo,
   createSignal,
   For,
-  onMount,
+  onSettled,
   Show,
 } from "solid-js";
 
@@ -55,25 +55,16 @@ export default function BlogToC(props: BlogToCProps) {
   const [activeYear, setActiveYear] = createSignal(props.initialYear);
   const [filters, setFilters] = createSignal(props.initialFilters ?? []);
 
-  // skip the first effect running so we don't collide with onMount
-  createEffect((startEffect) => {
-    const currFilteres = filters();
+  createEffect(
+    () => filters(),
+    (currentFilters) => setFilterParam(currentFilters.join(",")),
+    { defer: true },
+  );
 
-    if (startEffect) {
-      // update the url search params when filters change
-      setFilterParam(currFilteres.join(","));
-    }
-
-    return true;
-  }, false);
-
-  onMount(() => {
-    // check the url search params and update filters on mount
-    // this is the equivalent of `useLayoutEffect`
+  onSettled(() => {
+    // Check the URL search params and update filters after the first render.
     if (!props.initialFilters) {
-      queueMicrotask(() => {
-        setFilters(getFilterParam());
-      });
+      setFilters(getFilterParam());
     }
   });
 
@@ -164,7 +155,7 @@ export default function BlogToC(props: BlogToCProps) {
             <>
               <div class="root-child-outer">
                 <div
-                  classList={{
+                  class={{
                     "root-child-inner": true,
                     "grid-bg": idx() % 2 === 0,
                   }}
@@ -267,7 +258,7 @@ function YearHeader(props: YearHeaderProps) {
 
   return (
     <h1
-      classList={{
+      class={{
         [styles.yearHeader]: true,
         [styles.yearHeaderMatches]: props.matches,
       }}
