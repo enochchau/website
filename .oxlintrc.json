@@ -6,7 +6,6 @@
   },
   "plugins": ["oxc", "typescript"],
   "rules": {
-    "typescript/consistent-type-imports": "error",
-    "typescript/triple-slash-reference": "off"
+    "typescript/consistent-type-imports": "error"
   }
 }
