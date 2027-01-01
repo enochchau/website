@@ -3,11 +3,14 @@
   "compilerOptions": {
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
-    "baseUrl": ".",
     "paths": {
-      "~/*": ["src/*"]
+      "~/*": ["./src/*"]
     },
-    "plugins": [{ "name": "typescript-plugin-css-modules" }]
+    "plugins": [
+      { "name": "@astrojs/ts-plugin" },
+      { "name": "typescript-plugin-css-modules" }
+    ]
   },
+  "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist"]
 }
