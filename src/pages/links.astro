@@ -1,5 +1,5 @@
 ---
-import dayjs from "dayjs";
+import { compareDesc } from "date-fns";
 
 import ThemeToggle from "~/components/ThemeToggle.astro";
 
@@ -12,7 +12,8 @@ import { getBlogEntries } from "../util/getBlogEntries";
 let blogEntries = await getBlogEntries();
 
 blogEntries = blogEntries.sort(
-  (a, b) => dayjs(b.data.date).unix() - dayjs(a.data.date).unix(),
+  (a, b) =>
+    compareDesc(new Date(a.data.date), new Date(b.data.date)),
 );
 
 let latest = {

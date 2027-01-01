@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import dayjs from "dayjs";
+import { compareDesc, format, getYear } from "date-fns";
 
 import BlogToC from "../../components/BlogToC";
 import Layout from "../../layouts/Layout.astro";
@@ -15,15 +15,18 @@ interface Props {
 const { year, defaultFilters } = Astro.props as Props;
 
 const blogEntries = await getBlogEntries();
+blogEntries.sort((a, b) =>
+  compareDesc(new Date(a.data.date), new Date(b.data.date)),
+);
 
 const byYear: ByYear = {};
 
 for (const entry of blogEntries) {
   let noDay = entry.data.date.split(" ").length <= 2;
-  let dayObj = dayjs(entry.data.date);
+  const date = new Date(entry.data.date);
 
-  let date = dayObj.format(noDay ? "MMMM" : "MMMM DD");
-  let postYear = dayObj.get("year");
+  let formattedDate = format(date, noDay ? "MMMM" : "MMMM dd");
+  let postYear = getYear(date);
 
   const { remarkPluginFrontmatter } = await render(entry);
 
@@ -31,7 +34,7 @@ for (const entry of blogEntries) {
     id: entry.id,
     url: `/${entry.collection}/${entry.id}`,
     title: entry.data.title,
-    date,
+    date: formattedDate,
     tags: entry.data.tags?.sort() ?? [],
     readingTime: Math.round(remarkPluginFrontmatter.readingTime),
   };
@@ -41,12 +44,6 @@ for (const entry of blogEntries) {
   } else {
     byYear[postYear] = [metadata];
   }
-}
-
-for (const years in byYear) {
-  byYear[years] = byYear[years].sort(
-    (a, b) => dayjs(b.date).unix() - dayjs(a.date).unix(),
-  );
 }
 ---
 

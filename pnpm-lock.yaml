@@ -226,9 +226,9 @@ importers:
       astro:
         specifier: ^7.5.5
         version: 7.5.5(@types/node@24.19.1)(less@4.9.1)(sass@1.105.1)(stylus@0.62.0)(yaml@2.9.1)
-      dayjs:
-        specifier: ^1.11.23
-        version: 1.11.23
+      date-fns:
+        specifier: ^4.1.0
+        version: 4.4.0
       lightningcss:
         specifier: ^1.33.0
         version: 1.33.0
@@ -1753,8 +1753,8 @@ packages:
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
-  dayjs@1.11.23:
-    resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
+  date-fns@4.4.0:
+    resolution: {integrity: sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==}
 
   debug@3.2.7:
     resolution: {integrity: sha512-CFjzYYAi4ThfiQvizrFQevTTXHtnCqWfe7x1AhgEscTz6ZbLbfoLRLPugTQyBth6f8ZERVUSyWHFD/7Wu4t1XQ==}
@@ -4258,7 +4258,7 @@ snapshots:
 
   csstype@3.2.3: {}
 
-  dayjs@1.11.23: {}
+  date-fns@4.4.0: {}
 
   debug@3.2.7:
     dependencies:
