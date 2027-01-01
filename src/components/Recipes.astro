@@ -26,27 +26,23 @@ const getViewerID = (index: number) => `${containerID}-viewer-${index}`;
 ---
 
 <div id={containerID} class="recipe-container">
-  {
-    pics.map(({ src, alt }, i) => (
-      <button
-        class="img-container"
-        tabindex="0"
-        role="button"
-        aria-label={`Open ${alt}`}
-        command="show-modal"
-        commandfor={getViewerID(i)}
-      >
-        <MdImage src={src.default} alt={alt} />
-      </button>
-    ))
-  }
-  {
-    pics.map(({ src, alt }, i) => (
-      <Dialog id={getViewerID(i)}>
-        <MdImage src={src.default} alt={alt} />
-      </Dialog>
-    ))
-  }
+  {pics.map(({ src, alt }, i) => (
+    <button
+      class="img-container"
+      tabindex="0"
+      role="button"
+      aria-label={`Open ${alt}`}
+      command="show-modal"
+      commandfor={getViewerID(i)}
+    >
+      <MdImage src={src.default} alt={alt} />
+    </button>
+  ))}
+  {pics.map(({ src, alt }, i) => (
+    <Dialog id={getViewerID(i)}>
+      <MdImage src={src.default} alt={alt} />
+    </Dialog>
+  ))}
 </div>
 
 <style>

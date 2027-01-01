@@ -4,7 +4,9 @@ import type { JSX } from "astro/jsx-runtime";
 const { ...props } = Astro.props as JSX.DialogHTMLAttributes;
 ---
 
-<dialog {...props}><slot /></dialog>
+<dialog {...props}>
+  <slot />
+</dialog>
 
 <script define:vars={{ id: props.id }} is:inline>
   const dialog = document.getElementById(id);

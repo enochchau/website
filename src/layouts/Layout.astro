@@ -1,6 +1,5 @@
 ---
 import "~/styles/global.css";
-
 import penguinSvg from "~/assets/penguin.svg";
 import GlobalNav from "~/components/GlobalNav.astro";
 
@@ -77,7 +76,7 @@ const {
     </script>
     {!hideNav && <GlobalNav activeNav={activeNav} />}
     <slot />
-    {!hideFooter && 
+    {!hideFooter && (
       <footer class="root-child-outer rest-outer">
         <div class="root-child-inner rest-inner">
           <a class="rss-btn" href="/rss.xml">
@@ -85,7 +84,7 @@ const {
           </a>
         </div>
       </footer>
-    }
+    )}
   </body>
 </html>
 <style>

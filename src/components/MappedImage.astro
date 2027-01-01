@@ -46,36 +46,32 @@ const componentId = `mapped-image-${crypto.randomUUID()}`;
     role="group"
     aria-label={`${imageProps.alt} image map`}
   >
-    {
-      boxes.map((box, index) => {
-        const [x, y, width, height] = box.coords;
-        const viewerId = `${componentId}-viewer-${index}`;
-        return (
-          <rect
-            x={x}
-            y={y}
-            width={width}
-            height={height}
-            tabindex="0"
-            role="button"
-            aria-label={`Open ${box.alt}`}
-            data-viewer={viewerId}
-          />
-        );
-      })
-    }
-  </svg>
-
-  {
-    boxes.map((box, index) => {
+    {boxes.map((box, index) => {
+      const [x, y, width, height] = box.coords;
       const viewerId = `${componentId}-viewer-${index}`;
       return (
-        <Dialog id={viewerId}>
-          <MdImage src={box.src} alt={box.alt} width={1600} />
-        </Dialog>
+        <rect
+          x={x}
+          y={y}
+          width={width}
+          height={height}
+          tabindex="0"
+          role="button"
+          aria-label={`Open ${box.alt}`}
+          data-viewer={viewerId}
+        />
       );
-    })
-  }
+    })}
+  </svg>
+
+  {boxes.map((box, index) => {
+    const viewerId = `${componentId}-viewer-${index}`;
+    return (
+      <Dialog id={viewerId}>
+        <MdImage src={box.src} alt={box.alt} width={1600} />
+      </Dialog>
+    );
+  })}
 </div>
 
 <script is:inline define:vars={{ componentId }}>

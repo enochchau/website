@@ -5,7 +5,7 @@ allowBuilds:
   sharp: false
   workerd: true
 minimumReleaseAgeExclude:
-  - '@astrojs/runtime@0.1.7'
+  - "@astrojs/runtime@0.1.7"
   - astro@7.5.5
 onlyBuiltDependencies:
   - esbuild

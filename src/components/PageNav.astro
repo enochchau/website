@@ -10,18 +10,16 @@ const { active, items } = Astro.props as Props;
 ---
 
 <nav>
-  {
-    items.map((item) => (
-      <h2>
-        <a
-          href={"/" + item.value}
-          class:list={[{ inactive: active !== item.label }]}
-        >
-          {item.label}
-        </a>
-      </h2>
-    ))
-  }
+  {items.map((item) => (
+    <h2>
+      <a
+        href={"/" + item.value}
+        class:list={[{ inactive: active !== item.label }]}
+      >
+        {item.label}
+      </a>
+    </h2>
+  ))}
   <ThemeToggle />
 </nav>
 

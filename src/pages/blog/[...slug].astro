@@ -8,7 +8,7 @@ export async function getStaticPaths() {
   let blogEntries = await getBlogEntries();
 
   let staticPaths = blogEntries.map((entry) => {
-    return { params: { slug: entry.id}, props: { entry } };
+    return { params: { slug: entry.id }, props: { entry } };
   });
 
   return staticPaths;
@@ -18,4 +18,6 @@ const { entry } = Astro.props;
 let { Content } = await render(entry);
 ---
 
-<Md content={entry}><Content /></Md>
+<Md content={entry}>
+  <Content />
+</Md>

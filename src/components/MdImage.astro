@@ -10,7 +10,7 @@ export interface Props {
   class?: string;
 }
 
-let { src, alt, width = 800, height = 0, ...rest} = Astro.props as Props;
+let { src, alt, width = 800, height = 0, ...rest } = Astro.props as Props;
 ---
 
 <Image
@@ -31,6 +31,6 @@ let { src, alt, width = 800, height = 0, ...rest} = Astro.props as Props;
     max-height: 80dvh;
     margin-left: auto;
     margin-right: auto;
-    display:block;
+    display: block;
   }
 </style>

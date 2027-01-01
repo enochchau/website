@@ -12,7 +12,7 @@ import { getBlogEntries } from "../util/getBlogEntries";
 let blogEntries = await getBlogEntries();
 
 blogEntries = blogEntries.sort(
-  (a, b) => dayjs(b.data.date).unix() - dayjs(a.data.date).unix()
+  (a, b) => dayjs(b.data.date).unix() - dayjs(a.data.date).unix(),
 );
 
 let latest = {
@@ -28,9 +28,7 @@ let latest = {
         <NavTitle />
         <ButtonLink href={latest.url}>Latest Blog Post</ButtonLink>
         <ButtonLink href="/blog">Blog</ButtonLink>
-        <ButtonLink
-          href="https://www.youtube.com/channel/UC8WzolokXeJKN2d4dMrjPlA"
-        >
+        <ButtonLink href="https://www.youtube.com/channel/UC8WzolokXeJKN2d4dMrjPlA">
           YouTube
         </ButtonLink>
         <ButtonLink href="https://www.instagram.com/uhhuhhuny/">

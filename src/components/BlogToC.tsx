@@ -1,6 +1,5 @@
 /* @jsxImportSource @solidjs/web */
 import "solid-js";
-
 import type { JSX } from "@solidjs/web";
 import {
   createEffect,
@@ -15,8 +14,9 @@ import { contentIdToViewTransitionName } from "~/util/contentIdToViewTransitionN
 
 import type { ByYear } from "../types";
 import BlogHeader from "./BlogHeader";
-import styles from "./BlogToC.module.css";
 import Tag from "./Tag";
+
+import styles from "./BlogToC.module.css";
 
 const FILTER_PARAM = "f";
 

@@ -1,10 +1,10 @@
 /* @jsxImportSource @solidjs/web */
 import "solid-js";
-
 import { createMemo, createSignal, Show } from "solid-js";
 
 import emailGif from "../assets/email.gif";
 import Anchor from "./Anchor";
+
 import styles from "./ContactButton.module.css";
 
 export default function ContactButton() {

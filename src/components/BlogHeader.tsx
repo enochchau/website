@@ -1,6 +1,5 @@
 /* @jsxImportSource @solidjs/web */
 import "solid-js";
-
 import type { JSX } from "@solidjs/web";
 
 import styles from "./BlogHeader.module.css";
